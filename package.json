@@ -1,0 +1,47 @@
+{
+  "name": "mypower-storefront-v2",
+  "version": "2.0.0",
+  "description": "MyPower Technology storefront, version 2 (frontend only)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-bangla": "^6.0.0",
+    "@fontsource-variable/anek-latin": "^6.0.0",
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/react-fontawesome": "^3.5.0",
+    "@radix-ui/react-accordion": "^1.3.7",
+    "@radix-ui/react-checkbox": "^1.4.7",
+    "@radix-ui/react-dialog": "^1.3.7",
+    "@radix-ui/react-label": "^2.1.22",
+    "@radix-ui/react-radio-group": "^1.5.7",
+    "@radix-ui/react-select": "^2.5.2",
+    "@radix-ui/react-slider": "^1.7.2",
+    "@radix-ui/react-slot": "^1.5.5",
+    "@radix-ui/react-switch": "^1.4.7",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lenis": "^1.3.32",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "three": "^0.188.0",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0",
+    "vite": "^8.4.6"
+  }
+}

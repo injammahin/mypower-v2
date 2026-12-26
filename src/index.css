@@ -1,0 +1,227 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/anek-bangla/wght.css";
+
+/* Colours of one working day: green-black ink, daylight paper, marigold sun, vermilion paint. */
+:root {
+  --ink: #14211d;
+  --marigold: #ffb31a;
+  --vermilion: #ea4b23;
+  --leaf: #1f8a55;
+  --night: #0b1d2a;
+
+  --background: #f4f6f1;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --secondary: #e8ece3;
+  --secondary-foreground: var(--ink);
+  --muted: #e8ece3;
+  --muted-foreground: #56645e;
+  --accent: #e8ece3;
+  --accent-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --brand: #b9360f;
+  --border: #d9dfd4;
+  --input: #c3ccbf;
+  --ring: #b9360f;
+  --destructive: #b42318;
+  --success: #17754a;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: "Anek Latin Variable", "Anek Bangla Variable", "Noto Sans Bengali", system-ui, sans-serif;
+  --color-ink: var(--ink);
+  --color-marigold: var(--marigold);
+  --color-vermilion: var(--vermilion);
+  --color-leaf: var(--leaf);
+  --color-night: var(--night);
+  --color-brand: var(--brand);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+
+  /* Buttons are pills, fields are soft, cards are very round. */
+  --radius-md: 999px;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --ease-out: var(--ease);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-padding-top: 6rem;
+  }
+  html.lenis {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    font-stretch: 116%;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  /* Bangla letters need no tracking and more height. */
+  :lang(bn) :is(h1, h2, h3) {
+    letter-spacing: 0;
+    line-height: 1.32;
+    font-stretch: 100%;
+  }
+  b,
+  strong,
+  th {
+    font-weight: 500;
+  }
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--marigold);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 1.5rem, 86rem);
+    margin-inline: auto;
+  }
+  .h-section {
+    font-size: clamp(1.65rem, 1.3rem + 1.45vw, 2.6rem);
+    font-stretch: 122%;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  :lang(bn) .h-section {
+    font-stretch: 100%;
+    line-height: 1.28;
+    letter-spacing: 0;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-stretch: 122%;
+    letter-spacing: -0.03em;
+  }
+  /* A coloured stage for one product. */
+  .tile {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    overflow: hidden;
+    background: var(--tile, #dfe6da);
+    color: var(--ink);
+  }
+  .studio {
+    filter: drop-shadow(0 14px 12px rgb(20 33 29 / 0.2));
+  }
+  .line-link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size 0.5s var(--ease);
+  }
+  .line-link:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+}
+
+/* Moving between pages: the old page dims, the new one slides up, and a product picture travels to its place. */
+::view-transition-old(root) {
+  animation: page-out 0.14s ease both;
+}
+::view-transition-new(root) {
+  animation: page-in 0.32s var(--ease) both;
+}
+::view-transition-group(product-art) {
+  animation-duration: 0.42s;
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(product-art),
+::view-transition-new(product-art) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
